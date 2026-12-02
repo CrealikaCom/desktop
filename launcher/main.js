@@ -10,6 +10,12 @@ import { selfCommand } from './core/services.js';
 import { runLauncher } from './launcher-app.js';
 import { runServiceHost } from './service-host.js';
 
+if (process.platform === 'linux') {
+  // Enable WebGPU over Vulkan so local services can run ONNX Runtime Web on the GPU.
+  app.commandLine.appendSwitch('enable-unsafe-webgpu');
+  app.commandLine.appendSwitch('enable-features', 'Vulkan');
+}
+
 // The display platform only takes effect from the command line, so a process started without it
 // (a desktop shortcut) starts again with it. Processes started by the app get it right away.
 // Not app.relaunch(): its helper runs from the AppImage mount, which goes away with this process.
