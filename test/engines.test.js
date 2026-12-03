@@ -81,7 +81,7 @@ async function installFakePerModel() {
     server: 'fake-server',
     models: 'fakem',
     health: '/health',
-    args: ['--host', '{host}', '--port', '{port}', '--api-key-file', '{apiKeyFile}', '-m', '{model}'],
+    args: ['--host', '{host}', '--port', '{port}', '--api-key-file', '{apiKeyFile}', '--backend', '{accel}', '-m', '{model}'],
     builds: [{ os: process.platform, arch: process.arch, accel: 'cpu', files: [archive] }],
   }, 'test');
   await installEngine(engine, engine.builds[0], lay);
@@ -98,19 +98,21 @@ test('built-in engine catalog is valid and has a build for every desktop platfor
   for (const b of llama.builds) for (const f of b.files) assert.match(f.url, /^https:\/\/github\.com\/ggml-org\/llama\.cpp\/releases\/download\//);
   assert.equal(llama.perModel, false);
 
-  // stable-diffusion.cpp and whisper.cpp: Windows x64 and Linux x64 for now.
+  // stable-diffusion.cpp, whisper.cpp and audio.cpp: Windows x64 and Linux x64 for now.
   const sd = engines.find((e) => e.id === 'sd');
   const whisper = engines.find((e) => e.id === 'whisper');
-  assert.ok(sd && whisper);
-  for (const engine of [sd, whisper]) {
+  const audio = engines.find((e) => e.id === 'audio');
+  assert.ok(sd && whisper && audio);
+  for (const engine of [sd, whisper, audio]) {
     for (const [os_, arch] of [['linux', 'x64'], ['win32', 'x64']]) {
       assert.ok(buildsFor(engine, { os: os_, arch }).some((b) => b.accel === 'cpu'), `${engine.id} ${os_} ${arch}`);
     }
   }
   assert.equal(sd.perModel, false);
   assert.equal(whisper.perModel, true);
+  assert.equal(audio.perModel, true);
   const own = /^https:\/\/github\.com\/CrealikaCom\/engine-builds\/releases\/download\//;
-  for (const b of whisper.builds) for (const f of b.files) assert.match(f.url, own);
+  for (const b of [...whisper.builds, ...audio.builds]) for (const f of b.files) assert.match(f.url, own);
   for (const b of sd.builds.filter((x) => x.os === 'linux')) for (const f of b.files) assert.match(f.url, own);
 });
 
@@ -267,6 +269,7 @@ test('a per-model engine runs one process per model file, with the key in a file
   assert.equal(ra.data[0].id, 'a.bin');
   assert.equal(rb.data[0].id, 'b.bin');
   assert.equal(ra.argv.includes(a1.apiKey), false, 'the key is not on the command line');
+  assert.equal(ra.argv[ra.argv.indexOf('--backend') + 1], 'cpu', 'the accelerator of the installed build');
   const keyPath = ra.argv[ra.argv.indexOf('--api-key-file') + 1];
   // Windows has no POSIX modes; the key file stays in the user's own profile there.
   if (process.platform !== 'win32') assert.equal((await fs.stat(keyPath)).mode & 0o777, 0o600);

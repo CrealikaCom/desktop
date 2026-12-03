@@ -176,6 +176,7 @@ async function startEngine(lay, engine, inst, { readyTimeoutMs, launch }) {
     apiKeyFile: keyFile(lay, inst.key),
     models,
     model: inst.model ? modelPath(lay, engine, inst.model) : '',
+    accel: marker.accel,
   };
   const args = engine.args.map((a) => a.replace(/\{(\w+)\}/g, (_, name) => values[name]));
   const logPath = path.join(lay.logs, `engine-${engine.id}.log`);

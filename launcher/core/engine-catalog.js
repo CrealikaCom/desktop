@@ -1,4 +1,4 @@
-// Catalog of shared engines (llama.cpp, stable-diffusion.cpp, whisper.cpp): pinned versions and
+// Catalog of shared engines (llama.cpp, stable-diffusion.cpp, whisper.cpp, audio.cpp): pinned versions and
 // prebuilt archives per operating system, CPU architecture and accelerator. The built-in engines.json is extended
 // by <home>/config/engines.json: an engine with the same id replaces the built-in one, and
 // "external" lists addresses of engines the user runs themselves (Ollama, LM Studio, ComfyUI).
@@ -14,7 +14,9 @@ const SHA256_RE = /^[0-9a-f]{64}$/;
 const VERSION_RE = /^[A-Za-z0-9._-]{1,64}$/;
 // {apiKeyFile}: a file holding the key, so it does not show in the process list.
 // {model}: the model file a service asks for; such an engine runs one process per model.
-const PLACEHOLDERS = new Set(['host', 'port', 'apiKey', 'apiKeyFile', 'models', 'model']);
+// {accel}: the accelerator of the installed build (cpu, vulkan, cuda, metal), for servers that are
+// told which backend to use.
+const PLACEHOLDERS = new Set(['host', 'port', 'apiKey', 'apiKeyFile', 'models', 'model', 'accel']);
 
 export function validateEngine(e, where) {
   if (!ID_RE.test(e?.id ?? '')) throw new Error(`${where}: invalid engine id ${JSON.stringify(e?.id)}`);

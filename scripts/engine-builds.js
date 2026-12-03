@@ -3,9 +3,10 @@
 //   node scripts/engine-builds.js llama b12751
 //   node scripts/engine-builds.js sd master-1133-52491bd
 //   node scripts/engine-builds.js whisper b5907
+//   node scripts/engine-builds.js audio 0.9.6
 // Only the platforms and accelerators the launcher offers are listed. Builds come from the
 // engine's own releases where they fit, and from CrealikaCom/engine-builds where they do not
-// (stable-diffusion.cpp for Linux, whisper.cpp everywhere).
+// (stable-diffusion.cpp for Linux, whisper.cpp and audio.cpp everywhere).
 const OURS = 'CrealikaCom/engine-builds';
 
 // sd.cpp tags look like master-1133-52491bd, its file names like sd-master-52491bd-bin-...
@@ -53,6 +54,15 @@ const RULES = {
     builds: [
       ['linux', 'x64', 'cpu', [['ours', (v) => `whisper-${v}-linux-x64-cpu.tar.gz`]]],
       ['win32', 'x64', 'cpu', [['ours', (v) => `whisper-${v}-win-x64-cpu.zip`]]],
+    ],
+  },
+  audio: {
+    releases: { ours: [OURS, (v) => `audio-${v}`] },
+    builds: [
+      ['linux', 'x64', 'cpu', [['ours', (v) => `audio-${v}-linux-x64-cpu.tar.gz`]]],
+      ['linux', 'x64', 'vulkan', [['ours', (v) => `audio-${v}-linux-x64-vulkan.tar.gz`]]],
+      ['win32', 'x64', 'cpu', [['ours', (v) => `audio-${v}-win-x64-cpu.zip`]]],
+      ['win32', 'x64', 'vulkan', [['ours', (v) => `audio-${v}-win-x64-vulkan.zip`]]],
     ],
   },
 };

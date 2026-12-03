@@ -305,6 +305,78 @@
           ]
         }
       ]
+    },
+    {
+      "id": "audio",
+      "name": "audio.cpp",
+      "description": "Speech synthesis with Qwen3-TTS and Higgs Audio models; one process per model file.",
+      "version": "0.9.6",
+      "server": "audiocpp_server",
+      "models": "audio",
+      "health": "/health",
+      "args": [
+        "--host",
+        "{host}",
+        "--port",
+        "{port}",
+        "--api-key-file",
+        "{apiKeyFile}",
+        "--backend",
+        "{accel}",
+        "--no-ui",
+        "--model",
+        "{model}"
+      ],
+      "builds": [
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6/audio-0.9.6-linux-x64-cpu.tar.gz",
+              "size": 13214934,
+              "sha256": "9eddc2cfdf4a50f0df7cf9648338a1383798b613995b30b65d6b00285ce9deae"
+            }
+          ]
+        },
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6/audio-0.9.6-linux-x64-vulkan.tar.gz",
+              "size": 30776268,
+              "sha256": "d6de29a572fb681135ba52fcf1b60922e311ba2ddd188b4e7c152a3eac9f32dc"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6/audio-0.9.6-win-x64-cpu.zip",
+              "size": 9162040,
+              "sha256": "b0de3ab0ae31e698a751e58c3106c35f155e04551c484bfa986410e461f9d516"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6/audio-0.9.6-win-x64-vulkan.zip",
+              "size": 25413504,
+              "sha256": "711a137404169c8a666c8c8713a13a19e3cd3892af9ebce2666fdd6839e7c47a"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

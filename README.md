@@ -5,7 +5,7 @@ Each service is a standalone app with its own window, so you can close the launc
 service keeps running. All services share one home directory, `~/Crealika`, for engines,
 models and results. You can work without signing in, using local models.
 
-Status: early prototype. Shared engines: llama.cpp, stable-diffusion.cpp and whisper.cpp.
+Status: early prototype. Shared engines: llama.cpp, stable-diffusion.cpp, whisper.cpp and audio.cpp.
 
 ## Installing
 
@@ -120,10 +120,11 @@ the Vulkan loader, else CPU. Installing a service also installs the engines its 
 | `llama` | llama.cpp `llama-server` in router mode, OpenAI-compatible API | `.gguf` files in `<home>/models/llm/`, loaded on request | Windows, Linux, macOS |
 | `sd` | stable-diffusion.cpp `sd-server`: OpenAI-compatible, WebUI-compatible and native APIs | `<home>/models/sd/` in its category folders (`checkpoints/`, `diffusion_models/`, `vae/`, ...), loaded on request | Windows x64, Linux x64 |
 | `whisper` | whisper.cpp `whisper-server`, `POST /inference` | one `ggml-*.bin` file from `<home>/models/whisper/` per process | Windows x64, Linux x64 (CPU) |
+| `audio` | audio.cpp `audiocpp_server`, `POST /v1/audio/speech` | one GGUF file from `<home>/models/audio/` per process; Qwen3-TTS and Higgs Audio v3 | Windows x64, Linux x64 (CPU, Vulkan) |
 
 Most builds are the engines' own releases. Where those do not fit, they come from
 [CrealikaCom/engine-builds](https://github.com/CrealikaCom/engine-builds): stable-diffusion.cpp for
-Linux (built for older glibc) and whisper.cpp (with an API key added to its server).
+Linux (built for older glibc) and whisper.cpp and audio.cpp (with an API key added to their servers).
 
 An engine runs as a separate process shared by all services. A service asks its host for it:
 
@@ -134,7 +135,7 @@ An engine runs as a separate process shared by all services. A service asks its 
 | `POST /v1/engines/<id>/release` | `{ok: true}` |
 | errors | 409 `not_installed`, 403 `not_declared` (not in the manifest's `engines`), 404 `unknown_engine`, 400 `model_required`, 404 `model_not_found`, 503 `start_failed` |
 
-Engines with `perModel` (whisper.cpp) load one model when they start, so they run one process per
+Engines with `perModel` (whisper.cpp, audio.cpp) load one model when they start, so they run one process per
 model file: send `{"model": "<file in the models folder>"}` with `acquire`, and with `release` to
 let go of one model (without it, `release` lets go of all of them). Other engines ignore `model`.
 
