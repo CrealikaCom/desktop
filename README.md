@@ -121,7 +121,7 @@ the Vulkan loader, else CPU. Installing a service also installs the engines its 
 | `sd` | stable-diffusion.cpp `sd-server`: OpenAI-compatible, WebUI-compatible and native APIs | `<home>/models/sd/` in its category folders (`checkpoints/`, `diffusion_models/`, `vae/`, ...), loaded on request | Windows x64, Linux x64 |
 | `whisper` | whisper.cpp `whisper-server`, `POST /inference` | one `ggml-*.bin` file from `<home>/models/whisper/` per process | Windows x64, Linux x64 (CPU) |
 | `audio` | audio.cpp `audiocpp_server`, `POST /v1/audio/speech` | one GGUF file from `<home>/models/audio/` per process; Qwen3-TTS and Higgs Audio v3 | Windows x64, Linux x64 (CPU, Vulkan) |
-| `ace-step` | none: acestep.cpp command-line tools `ace-lm` and `ace-synth` | `<home>/models/ace-step/` | Windows x64, Linux x64 (CPU, Vulkan) |
+| `ace-step` | none: acestep.cpp command-line tools `ace-lm`, `ace-synth` and `mp3-codec` | `<home>/models/ace-step/` | Windows x64, Linux x64 (CPU, Vulkan) |
 
 Most builds are the engines' own releases. Where those do not fit, they come from
 [CrealikaCom/engine-builds](https://github.com/CrealikaCom/engine-builds): stable-diffusion.cpp for

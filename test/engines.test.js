@@ -112,7 +112,7 @@ test('built-in engine catalog is valid and has a build for every desktop platfor
   assert.equal(sd.perModel, false);
   assert.equal(whisper.perModel, true);
   assert.equal(audio.perModel, true);
-  assert.deepEqual(ace.tools, ['ace-lm', 'ace-synth']);
+  assert.deepEqual(ace.tools, ['ace-lm', 'ace-synth', 'mp3-codec']);
   const own = /^https:\/\/github\.com\/CrealikaCom\/engine-builds\/releases\/download\//;
   for (const b of [...whisper.builds, ...audio.builds, ...ace.builds]) for (const f of b.files) assert.match(f.url, own);
   for (const b of sd.builds.filter((x) => x.os === 'linux')) for (const f of b.files) assert.match(f.url, own);

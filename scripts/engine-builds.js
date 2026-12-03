@@ -4,7 +4,7 @@
 //   node scripts/engine-builds.js sd master-1133-52491bd
 //   node scripts/engine-builds.js whisper b5907
 //   node scripts/engine-builds.js audio 0.9.6
-//   node scripts/engine-builds.js ace-step 973517b
+//   node scripts/engine-builds.js ace-step 973517b-2
 // Only the platforms and accelerators the launcher offers are listed. Builds come from the
 // engine's own releases where they fit, and from CrealikaCom/engine-builds where they do not
 // (stable-diffusion.cpp for Linux, whisper.cpp, audio.cpp and acestep.cpp everywhere).

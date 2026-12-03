@@ -382,10 +382,11 @@
       "id": "ace-step",
       "name": "acestep.cpp",
       "description": "Music generation with ACE-Step models; command-line tools.",
-      "version": "973517b",
+      "version": "973517b-2",
       "tools": [
         "ace-lm",
-        "ace-synth"
+        "ace-synth",
+        "mp3-codec"
       ],
       "models": "ace-step",
       "builds": [
@@ -395,9 +396,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b/ace-step-973517b-linux-x64-cpu.tar.gz",
-              "size": 7403199,
-              "sha256": "ac26ccef3ed55ea5da92a8feb7124f95c6ec67a2bb5c92d2ca2d0fbcc8fad7af"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-2/ace-step-973517b-2-linux-x64-cpu.tar.gz",
+              "size": 7464962,
+              "sha256": "4dfeb5bf48f2f6b549f4f3df974983b08e6aac5440467ee75c5720c4d715a66c"
             }
           ]
         },
@@ -407,9 +408,9 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b/ace-step-973517b-linux-x64-vulkan.tar.gz",
-              "size": 20244383,
-              "sha256": "d8d4e7583661b641e1d1888290203387ef4e1cb4f4f827704186afc571239740"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-2/ace-step-973517b-2-linux-x64-vulkan.tar.gz",
+              "size": 20305079,
+              "sha256": "5b286f138e960c4271778baf3d4accac568cc2492c741757902854b8befbdd54"
             }
           ]
         },
@@ -419,9 +420,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b/ace-step-973517b-win-x64-cpu.zip",
-              "size": 4497440,
-              "sha256": "b22fa922306bb6b0e17c36a2d0fad4818ff93e9016b6be5742bb9a0c0d90c0fc"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-2/ace-step-973517b-2-win-x64-cpu.zip",
+              "size": 4555390,
+              "sha256": "912b72547396325f4409884680e886e520c0e6cd0782ce246a577cd6f45e18ec"
             }
           ]
         },
@@ -431,9 +432,9 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b/ace-step-973517b-win-x64-vulkan.zip",
-              "size": 16747445,
-              "sha256": "85fa0307b6ad8d8c40e6ddc5e93c7685de4beead4adf217406cf7480ac034832"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-2/ace-step-973517b-2-win-x64-vulkan.zip",
+              "size": 16805400,
+              "sha256": "24d8ae5d78e675e4a3b662718598b9e523de1bca7f879ce16228f95dd42fa529"
             }
           ]
         }
