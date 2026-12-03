@@ -61,7 +61,8 @@ jobs:
             target: --linux
           - os: windows-latest
             target: --win
-          - os: macos-latest
+          # GitHub often has no free Apple Silicon runners; the arm64 app is built on an Intel one.
+          - os: macos-15-intel
             target: --mac
     runs-on: ${{ matrix.os }}
     permissions:
@@ -84,6 +85,17 @@ jobs:
           publish=never
           case "$GITHUB_REF" in refs/tags/v*) publish=always ;; esac
           npx electron-builder ${{ matrix.target }} --publish "$publish"
+      - name: Check the macOS app
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach dist/*.dmg -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg"
+          app=$(ls -d "$RUNNER_TEMP"/dmg/*.app)
+          codesign --verify --deep --strict "$app"
+          for f in "$app"/Contents/MacOS/*; do
+            echo "$f: $(lipo -archs "$f")"
+            test "$(lipo -archs "$f")" = arm64
+          done
+          hdiutil detach "$RUNNER_TEMP/dmg"
       - uses: actions/upload-artifact@v7
         with:
           name: launcher-${{ runner.os }}
