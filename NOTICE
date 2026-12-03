@@ -9,4 +9,4 @@ Project Authors, licensed under the SIL Open Font License, Version 1.1
 (see vendor/crealika-ui-core/fonts/OFL.txt).
 
 The Crealika name, the logo files in vendor/crealika-ui-core/brand/ and the app
-icon build/icon.png are not licensed under the Apache License. See TRADEMARKS.md.
+icon in build/ are not licensed under the Apache License. See TRADEMARKS.md.

@@ -228,6 +228,7 @@ vendor/
 catalog.json       built-in service catalog (released services)
 engines.json       built-in engine catalog (scripts/engine-builds.js)
 build/icon.png     app icon for the installers
+build/icons/       the same icon for Linux packages and windows
 test/              node --test; fixtures/echo is a test service, fixtures/engine a fake engine
 ```
 
@@ -239,5 +240,5 @@ Apache License, Version 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 `vendor/crealika-ui-core/` is a copy of Crealika UI core under the same license, with the Onest
 font under the SIL Open Font License. The Crealika name, the logo files in
-`vendor/crealika-ui-core/brand/` and the app icon `build/icon.png` are not covered by the Apache License; see
+`vendor/crealika-ui-core/brand/` and the app icon in `build/` are not covered by the Apache License; see
 [TRADEMARKS.md](TRADEMARKS.md). A fork replaces them.

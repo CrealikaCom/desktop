@@ -1,6 +1,6 @@
 {
   "name": "crealika-desktop",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "license": "Apache-2.0",
   "private": true,
   "description": "Crealika Desktop: launcher for local Crealika services",
@@ -40,6 +40,7 @@
       "vendor/**",
       "catalog.json",
       "engines.json",
+      "build/icons/**",
       "package.json",
       "LICENSE",
       "NOTICE",
@@ -83,6 +84,7 @@
           ]
         }
       ],
+      "icon": "build/icons",
       "category": "Graphics",
       "maintainer": "Crealika",
       "synopsis": "Launcher for local Crealika tools",
