@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('launcher', {
   stop: (id) => call('stop', id),
   installEngine: (id, accel) => call('engine-install', id, accel),
   uninstallEngine: (id) => call('engine-uninstall', id),
+  installUpdate: () => call('install-update'),
   openFolder: (kind) => call('open-folder', kind),
   signIn: () => call('sign-in'),
   cancelSignIn: () => call('sign-in-cancel'),

@@ -50,6 +50,7 @@ export function runLauncher() {
   // One browser sign-in at a time: { url, abort } while waiting for the browser.
   let signIn = null;
   let signInError = null;
+  let updates = null;
   const busy = new Set(); // ids of services being installed, removed or started; engine:<id> for engines
   const progress = new Map(); // engine id -> { received, total } while downloading
 
@@ -70,6 +71,8 @@ export function runLauncher() {
       signIn: signIn ? { url: signIn.url } : null,
       signInError,
       weakStorage: auth.weakStorage(),
+      // A new launcher version the user can install: { version, busy }.
+      update: updates?.version() ? { version: updates.version(), busy: busy.has('launcher:update') } : null,
       services: [...ids].sort().map((id) => {
         const c = catalog.find((x) => x.id === id);
         const m = installed.get(id);
@@ -341,6 +344,7 @@ export function runLauncher() {
       notify();
     });
     handle('stop', stopService);
+    handle('install-update', () => withBusy('launcher:update', () => updates.install()));
     handle('open-folder', (kind) => {
       if (!['home', 'models', 'output', 'logs', 'config', 'services', 'engines'].includes(kind)) throw new Error('unknown folder');
       return shell.openPath(lay[kind]);
@@ -385,7 +389,7 @@ export function runLauncher() {
     const catalogTimer = setInterval(refreshRemoteCatalog, CATALOG_REFRESH_MS);
     mainWindow.on('closed', () => clearInterval(catalogTimer));
     await mainWindow.loadURL('launcher://app/index.html');
-    startUpdates({ servicesRunning: async () => (await listRunning(lay)).size > 0 });
+    updates = startUpdates({ servicesRunning: async () => (await listRunning(lay)).size > 0, onReady: notify });
   }
 
   app.on('second-instance', showWindow);

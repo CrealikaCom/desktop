@@ -157,6 +157,13 @@ function engineCard(e) {
 
 function renderNotice(st) {
   const notes = [];
+  if (st.update) {
+    const running = st.services.some((s) => s.running);
+    notes.push(el('p', { textContent: `Crealika Desktop ${st.update.version} is ready.${running ? ' Close the running services to update.' : ''}` }));
+    notes.push(el('p', {}, [
+      button(st.update.busy ? 'Updating…' : 'Update and restart', () => api.installUpdate(), { primary: true, disabled: running || st.update.busy }),
+    ]));
+  }
   if (st.signIn) {
     notes.push(el('p', { textContent: 'Finish signing in with Crealika ID in your browser.' }));
     notes.push(el('p', {}, [

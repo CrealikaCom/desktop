@@ -16,7 +16,7 @@ Download the build for your system from
 |---|---|---|
 | Windows 10/11 x64 | `Crealika-Desktop-Setup-<version>-x64.exe` | automatic |
 | Linux x64 | `Crealika-Desktop-x86_64.AppImage` | automatic |
-| Linux x64 (Debian, Ubuntu) | `Crealika-Desktop-<version>-linux-amd64.deb` | install the new package |
+| Linux x64 (Debian, Ubuntu) | `Crealika-Desktop-<version>-linux-amd64.deb` | **Update** button, asks for your password |
 | macOS 13.3+ on Apple Silicon (beta) | `Crealika-Desktop-<version>-mac-arm64.dmg` | download the new version |
 
 The macOS version is a beta: its engines are tested only in automated builds, not yet on a
@@ -30,8 +30,8 @@ The builds are not signed yet, so the system warns before the first start:
 - Linux AppImage: make the file executable (`chmod +x Crealika-Desktop-x86_64.AppImage`) and run it.
 
 The launcher checks for a new version when it starts, downloads it in the background and
-installs it when you close the launcher. While services are running the update waits, since it
-replaces the program they run from. `CREALIKA_DESKTOP_NO_UPDATES=1` turns the check off.
+installs it when you close the launcher. The .deb is installed when you choose **Update and restart**
+in the launcher. While services are running the update waits, since it replaces the program they run from. `CREALIKA_DESKTOP_NO_UPDATES=1` turns the check off.
 
 ## Running from source
 

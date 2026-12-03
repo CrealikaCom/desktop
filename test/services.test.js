@@ -139,13 +139,28 @@ test('a packaged AppImage starts other processes from the AppImage file', async 
   assert.equal(selfCommand({ packaged: true, env: {}, execPath }), execPath);
 });
 
-test('updates run in the Windows installer and the AppImage only', async () => {
-  const { updatesSupported } = await import('../launcher/core/updates.js');
+test('updates install on quit, or on request for a .deb', async () => {
+  const { updateMethod } = await import('../launcher/core/updates.js');
   const appimage = { APPIMAGE: '/home/u/Crealika-Desktop-x86_64.AppImage' };
-  assert.equal(updatesSupported({ packaged: true, platform: 'win32', env: {} }), true);
-  assert.equal(updatesSupported({ packaged: true, platform: 'linux', env: appimage }), true);
-  assert.equal(updatesSupported({ packaged: true, platform: 'linux', env: {} }), false, '.deb');
-  assert.equal(updatesSupported({ packaged: true, platform: 'darwin', env: {} }), false, 'not signed yet');
-  assert.equal(updatesSupported({ packaged: false, platform: 'win32', env: {} }), false);
-  assert.equal(updatesSupported({ packaged: true, platform: 'win32', env: { CREALIKA_DESKTOP_NO_UPDATES: '1' } }), false);
+  assert.equal(updateMethod({ packaged: true, platform: 'win32', env: {} }), 'on-quit');
+  assert.equal(updateMethod({ packaged: true, platform: 'linux', env: appimage }), 'on-quit');
+  assert.equal(updateMethod({ packaged: true, platform: 'linux', packageType: 'deb', env: {} }), 'on-request');
+  assert.equal(updateMethod({ packaged: true, platform: 'linux', env: {} }), null, 'an unpacked build');
+  assert.equal(updateMethod({ packaged: true, platform: 'darwin', env: {} }), null, 'not signed yet');
+  assert.equal(updateMethod({ packaged: false, platform: 'win32', env: {} }), null);
+  assert.equal(updateMethod({ packaged: true, platform: 'win32', env: { CREALIKA_DESKTOP_NO_UPDATES: '1' } }), null);
+});
+
+test('installing a .deb: done, cancelled and failed', { skip: process.platform === 'win32' }, async (t) => {
+  const { installPackage } = await import('../launcher/core/updates.js');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'crealika-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const pkexec = path.join(dir, 'pkexec');
+  const run = async (script) => {
+    await fs.writeFile(pkexec, `#!/bin/sh\n${script}\n`, { mode: 0o755 });
+    return installPackage('/tmp/new version.deb', { pkexec });
+  };
+  assert.equal(await run('[ "$*" = "apt-get install -y /tmp/new version.deb" ]'), true);
+  assert.equal(await run('exit 126'), false);
+  await assert.rejects(run('echo "E: Could not get lock" >&2; exit 100'), /not installed: E: Could not get lock/);
 });
