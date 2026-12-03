@@ -63,6 +63,7 @@ function modelPath(lay, engine, rel) {
  * launch(file, args, options) replaces child_process.spawn in tests.
  */
 export async function acquireEngine(lay, engine, holder, { model = null, readyTimeoutMs = 60000, launch = spawn } = {}) {
+  if (engine.tools) throw new EngineError('no_server', `${engine.name} has no server; run ${engine.tools.join(', ')} from ${path.join(lay.engines, engine.id)}`);
   await fs.mkdir(dir(lay), { recursive: true });
   const inst = await engineInstance(lay, engine, model);
   return withEngineLock(lay, inst.key, async () => {

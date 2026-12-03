@@ -98,12 +98,13 @@ test('built-in engine catalog is valid and has a build for every desktop platfor
   for (const b of llama.builds) for (const f of b.files) assert.match(f.url, /^https:\/\/github\.com\/ggml-org\/llama\.cpp\/releases\/download\//);
   assert.equal(llama.perModel, false);
 
-  // stable-diffusion.cpp, whisper.cpp and audio.cpp: Windows x64 and Linux x64 for now.
+  // stable-diffusion.cpp, whisper.cpp, audio.cpp and acestep.cpp: Windows x64 and Linux x64 for now.
   const sd = engines.find((e) => e.id === 'sd');
   const whisper = engines.find((e) => e.id === 'whisper');
   const audio = engines.find((e) => e.id === 'audio');
-  assert.ok(sd && whisper && audio);
-  for (const engine of [sd, whisper, audio]) {
+  const ace = engines.find((e) => e.id === 'ace-step');
+  assert.ok(sd && whisper && audio && ace);
+  for (const engine of [sd, whisper, audio, ace]) {
     for (const [os_, arch] of [['linux', 'x64'], ['win32', 'x64']]) {
       assert.ok(buildsFor(engine, { os: os_, arch }).some((b) => b.accel === 'cpu'), `${engine.id} ${os_} ${arch}`);
     }
@@ -111,9 +112,28 @@ test('built-in engine catalog is valid and has a build for every desktop platfor
   assert.equal(sd.perModel, false);
   assert.equal(whisper.perModel, true);
   assert.equal(audio.perModel, true);
+  assert.deepEqual(ace.tools, ['ace-lm', 'ace-synth']);
   const own = /^https:\/\/github\.com\/CrealikaCom\/engine-builds\/releases\/download\//;
-  for (const b of [...whisper.builds, ...audio.builds]) for (const f of b.files) assert.match(f.url, own);
+  for (const b of [...whisper.builds, ...audio.builds, ...ace.builds]) for (const f of b.files) assert.match(f.url, own);
   for (const b of sd.builds.filter((x) => x.os === 'linux')) for (const f of b.files) assert.match(f.url, own);
+});
+
+test('engine of command-line tools: installed, but has no server to acquire', async () => {
+  const exe = (name) => (process.platform === 'win32' ? `${name}.exe` : name);
+  const def = (archive) => validateEngine({
+    id: 'fake-tools', name: 'Fake tools', version: 'v1', tools: ['plan', 'render'], models: 'fake-tools',
+    builds: [{ os: process.platform, arch: process.arch, accel: 'cpu', files: [archive] }],
+  }, 'test');
+  const partial = def(await makeArchive('tools-partial', { [exe('plan')]: 'x', 'readme.txt': 'x' }));
+  await assert.rejects(installEngine(partial, partial.builds[0], lay), /render.* not found/);
+  const engine = def(await makeArchive('tools', { [exe('plan')]: 'x', [exe('render')]: 'x' }));
+  assert.equal(engine.perModel, false);
+  await installEngine(engine, engine.builds[0], lay);
+  assert.equal((await readInstalledEngine(lay, 'fake-tools')).version, 'v1');
+  await fs.access(path.join(lay.engines, 'fake-tools', exe('render')));
+  await assert.rejects(acquireEngine(lay, engine, { pid: process.pid, service: 'svc' }), (err) => err.code === 'no_server');
+  assert.throws(() => validateEngine({ ...engine, tools: [] }, 'test'), /tools/);
+  await uninstallEngine('fake-tools', lay);
 });
 
 test('engine catalog: placeholders, api key, protocols and checksums are checked', () => {

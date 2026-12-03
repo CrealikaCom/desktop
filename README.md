@@ -5,7 +5,7 @@ Each service is a standalone app with its own window, so you can close the launc
 service keeps running. All services share one home directory, `~/Crealika`, for engines,
 models and results. You can work without signing in, using local models.
 
-Status: early prototype. Shared engines: llama.cpp, stable-diffusion.cpp, whisper.cpp and audio.cpp.
+Status: early prototype. Shared engines: llama.cpp, stable-diffusion.cpp, whisper.cpp, audio.cpp and acestep.cpp.
 
 ## Installing
 
@@ -121,10 +121,15 @@ the Vulkan loader, else CPU. Installing a service also installs the engines its 
 | `sd` | stable-diffusion.cpp `sd-server`: OpenAI-compatible, WebUI-compatible and native APIs | `<home>/models/sd/` in its category folders (`checkpoints/`, `diffusion_models/`, `vae/`, ...), loaded on request | Windows x64, Linux x64 |
 | `whisper` | whisper.cpp `whisper-server`, `POST /inference` | one `ggml-*.bin` file from `<home>/models/whisper/` per process | Windows x64, Linux x64 (CPU) |
 | `audio` | audio.cpp `audiocpp_server`, `POST /v1/audio/speech` | one GGUF file from `<home>/models/audio/` per process; Qwen3-TTS and Higgs Audio v3 | Windows x64, Linux x64 (CPU, Vulkan) |
+| `ace-step` | none: acestep.cpp command-line tools `ace-lm` and `ace-synth` | `<home>/models/ace-step/` | Windows x64, Linux x64 (CPU, Vulkan) |
 
 Most builds are the engines' own releases. Where those do not fit, they come from
 [CrealikaCom/engine-builds](https://github.com/CrealikaCom/engine-builds): stable-diffusion.cpp for
-Linux (built for older glibc) and whisper.cpp and audio.cpp (with an API key added to their servers).
+Linux (built for older glibc), whisper.cpp and audio.cpp (with an API key added to their servers) and
+acestep.cpp (it has no releases of its own).
+
+An engine with `tools` instead of `server` is a set of command-line programs. The launcher installs
+it, and services run the programs from `<home>/engines/<id>/`; `acquire` answers 409 `no_server`.
 
 An engine runs as a separate process shared by all services. A service asks its host for it:
 
@@ -133,7 +138,7 @@ An engine runs as a separate process shared by all services. A service asks its 
 | `GET /v1/engines` | `{engines: [{id, name, version, accel, installed, running, declared, perModel, models}], external: [...]}` |
 | `POST /v1/engines/<id>/acquire` | `{id, instance, model, url, apiKey, version, accel, models}`; starts the engine if it is not running |
 | `POST /v1/engines/<id>/release` | `{ok: true}` |
-| errors | 409 `not_installed`, 403 `not_declared` (not in the manifest's `engines`), 404 `unknown_engine`, 400 `model_required`, 404 `model_not_found`, 503 `start_failed` |
+| errors | 409 `not_installed` or `no_server`, 403 `not_declared` (not in the manifest's `engines`), 404 `unknown_engine`, 400 `model_required`, 404 `model_not_found`, 503 `start_failed` |
 
 Engines with `perModel` (whisper.cpp, audio.cpp) load one model when they start, so they run one process per
 model file: send `{"model": "<file in the models folder>"}` with `acquire`, and with `release` to
@@ -156,7 +161,7 @@ addresses, and your own engine builds, go into `<home>/config/engines.json`:
 }
 ```
 
-`node scripts/engine-builds.js <llama|sd|whisper> <version>` prints the builds of an engine
+`node scripts/engine-builds.js <llama|sd|whisper|audio|ace-step> <version>` prints the builds of an engine
 version with their sizes and sha256 digests for `engines.json`.
 
 ## Home directory

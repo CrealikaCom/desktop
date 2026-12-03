@@ -7,7 +7,7 @@ import http from 'node:http';
 
 const TOKEN_ERRORS = { signed_out: 401, expired: 401, not_granted: 403, unavailable: 503 };
 const ENGINE_ERRORS = {
-  unknown_engine: 404, not_declared: 403, not_installed: 409, start_failed: 503, model_required: 400, model_not_found: 404,
+  unknown_engine: 404, not_declared: 403, not_installed: 409, no_server: 409, start_failed: 503, model_required: 400, model_not_found: 404,
 };
 const ENGINE_PATH = /^\/v1\/engines\/([a-z][a-z0-9-]{1,31})\/(acquire|release)$/;
 const OPEN_PATH = /^\/v1\/services\/([^/]+)\/open$/;

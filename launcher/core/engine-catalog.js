@@ -2,6 +2,8 @@
 // prebuilt archives per operating system, CPU architecture and accelerator. The built-in engines.json is extended
 // by <home>/config/engines.json: an engine with the same id replaces the built-in one, and
 // "external" lists addresses of engines the user runs themselves (Ollama, LM Studio, ComfyUI).
+// Most engines are servers the launcher starts; an engine with "tools" is a set of command-line
+// programs (acestep.cpp) that it only installs, and services run them from engines/<id>/.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ID_RE } from './manifest.js';
@@ -12,6 +14,7 @@ const OS = new Set(['linux', 'win32', 'darwin']);
 const ARCH = new Set(['x64', 'arm64']);
 const SHA256_RE = /^[0-9a-f]{64}$/;
 const VERSION_RE = /^[A-Za-z0-9._-]{1,64}$/;
+const PROGRAM_RE = /^[A-Za-z0-9._-]{1,64}$/;
 // {apiKeyFile}: a file holding the key, so it does not show in the process list.
 // {model}: the model file a service asks for; such an engine runs one process per model.
 // {accel}: the accelerator of the installed build (cpu, vulkan, cuda, metal), for servers that are
@@ -22,18 +25,13 @@ export function validateEngine(e, where) {
   if (!ID_RE.test(e?.id ?? '')) throw new Error(`${where}: invalid engine id ${JSON.stringify(e?.id)}`);
   where = `${where}: ${e.id}`;
   if (!VERSION_RE.test(e.version ?? '')) throw new Error(`${where}: invalid version`);
-  if (!/^[A-Za-z0-9._-]{1,64}$/.test(e.server ?? '')) throw new Error(`${where}: invalid server name`);
+  const tools = e.tools ?? null;
+  const programs = tools ?? [e.server];
+  if (!Array.isArray(programs) || !programs.length || !programs.every((p) => PROGRAM_RE.test(p ?? ''))) {
+    throw new Error(`${where}: invalid ${tools ? 'tools' : 'server name'}`);
+  }
   if (!ID_RE.test(e.models ?? '')) throw new Error(`${where}: invalid models folder`);
-  if (typeof e.health !== 'string' || !e.health.startsWith('/')) throw new Error(`${where}: health must be a path`);
-  if (!Array.isArray(e.args) || !e.args.every((a) => typeof a === 'string')) throw new Error(`${where}: args must be strings`);
-  for (const a of e.args) {
-    for (const [, name] of a.matchAll(/\{(\w+)\}/g)) {
-      if (!PLACEHOLDERS.has(name)) throw new Error(`${where}: unknown placeholder {${name}}`);
-    }
-  }
-  if (!e.args.some((a) => a.includes('{apiKey}') || a.includes('{apiKeyFile}'))) {
-    throw new Error(`${where}: args must pass {apiKey} or {apiKeyFile}`);
-  }
+  if (!tools) validateServer(e, where);
   if (!Array.isArray(e.builds)) throw new Error(`${where}: missing builds`);
   const seen = new Set();
   const builds = e.builds.map((b) => {
@@ -58,13 +56,27 @@ export function validateEngine(e, where) {
     name: typeof e.name === 'string' && e.name ? e.name : e.id,
     description: typeof e.description === 'string' ? e.description : '',
     version: e.version,
-    server: e.server,
+    tools: tools && [...tools],
+    server: programs[0],
     models: e.models,
-    health: e.health,
-    args: [...e.args],
-    perModel: e.args.some((a) => a.includes('{model}')),
+    health: tools ? null : e.health,
+    args: tools ? [] : [...e.args],
+    perModel: !tools && e.args.some((a) => a.includes('{model}')),
     builds,
   };
+}
+
+function validateServer(e, where) {
+  if (typeof e.health !== 'string' || !e.health.startsWith('/')) throw new Error(`${where}: health must be a path`);
+  if (!Array.isArray(e.args) || !e.args.every((a) => typeof a === 'string')) throw new Error(`${where}: args must be strings`);
+  for (const a of e.args) {
+    for (const [, name] of a.matchAll(/\{(\w+)\}/g)) {
+      if (!PLACEHOLDERS.has(name)) throw new Error(`${where}: unknown placeholder {${name}}`);
+    }
+  }
+  if (!e.args.some((a) => a.includes('{apiKey}') || a.includes('{apiKeyFile}'))) {
+    throw new Error(`${where}: args must pass {apiKey} or {apiKeyFile}`);
+  }
 }
 
 // Built-in file first, then the user's; missing files are skipped.

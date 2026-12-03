@@ -377,6 +377,67 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ace-step",
+      "name": "acestep.cpp",
+      "description": "Music generation with ACE-Step models; command-line tools.",
+      "version": "973517b",
+      "tools": [
+        "ace-lm",
+        "ace-synth"
+      ],
+      "models": "ace-step",
+      "builds": [
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b/ace-step-973517b-linux-x64-cpu.tar.gz",
+              "size": 7403199,
+              "sha256": "ac26ccef3ed55ea5da92a8feb7124f95c6ec67a2bb5c92d2ca2d0fbcc8fad7af"
+            }
+          ]
+        },
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b/ace-step-973517b-linux-x64-vulkan.tar.gz",
+              "size": 20244383,
+              "sha256": "d8d4e7583661b641e1d1888290203387ef4e1cb4f4f827704186afc571239740"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b/ace-step-973517b-win-x64-cpu.zip",
+              "size": 4497440,
+              "sha256": "b22fa922306bb6b0e17c36a2d0fad4818ff93e9016b6be5742bb9a0c0d90c0fc"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b/ace-step-973517b-win-x64-vulkan.zip",
+              "size": 16747445,
+              "sha256": "85fa0307b6ad8d8c40e6ddc5e93c7685de4beead4adf217406cf7480ac034832"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -33,9 +33,14 @@ export async function installEngine(engine, build, lay, { fetchImpl = fetch, onP
       await fs.cp(await contentRoot(unpacked), pkg, { recursive: true, force: true, verbatimSymlinks: true });
       await fs.rm(unpacked, { recursive: true, force: true });
     }
-    const exe = platform === 'win32' ? `${engine.server}.exe` : engine.server;
-    const server = await findFile(pkg, exe);
-    if (!server) throw new Error(`${engine.id}: ${exe} not found in the downloaded build`);
+    const programs = [];
+    for (const name of engine.tools ?? [engine.server]) {
+      const exe = platform === 'win32' ? `${name}.exe` : name;
+      const program = await findFile(pkg, exe);
+      if (!program) throw new Error(`${engine.id}: ${exe} not found in the downloaded build`);
+      programs.push(program);
+    }
+    const [server] = programs;
     const marker = {
       id: engine.id,
       version: engine.version,
