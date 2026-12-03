@@ -15,11 +15,11 @@
       "id": "music",
       "name": "Music",
       "description": "Generate music on your computer.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "type": "archive",
-        "url": "https://github.com/CrealikaCom/desktop-music/releases/download/v0.1.0/music-0.1.0.tar.gz",
-        "sha256": "6aca775a77f9c6cc63aa46b2a157f9bdd31731933d8049cb38a4a76e7f42facd"
+        "url": "https://github.com/CrealikaCom/desktop-music/releases/download/v0.1.1/music-0.1.1.tar.gz",
+        "sha256": "6ace1ea0e42b446f58b5e13f8be275e360c3d39a05395b6cc2e4a160218e51ec"
       }
     },
     {
