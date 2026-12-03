@@ -1,18 +1,21 @@
 // Prints the builds of an engine release for engines.json, with sizes and sha256 digests taken
 // from the GitHub releases:
 //   node scripts/engine-builds.js llama b12751
-//   node scripts/engine-builds.js sd master-1133-52491bd
-//   node scripts/engine-builds.js whisper b5907
-//   node scripts/engine-builds.js audio 0.9.6
-//   node scripts/engine-builds.js ace-step 973517b-2
+//   node scripts/engine-builds.js sd master-1133-52491bd-2
+//   node scripts/engine-builds.js whisper b5907-2
+//   node scripts/engine-builds.js audio 0.9.6-2
+//   node scripts/engine-builds.js ace-step 973517b-3
 //   node scripts/engine-builds.js yue2 e646d52
 // Only the platforms and accelerators the launcher offers are listed. Builds come from the
 // engine's own releases where they fit, and from CrealikaCom/engine-builds where they do not
-// (stable-diffusion.cpp for Linux, whisper.cpp, audio.cpp, acestep.cpp and yue2.cpp everywhere).
+// (stable-diffusion.cpp for Linux and macOS; whisper.cpp, audio.cpp, acestep.cpp and yue2.cpp
+// everywhere).
 const OURS = 'CrealikaCom/engine-builds';
 
+// Our rebuild of the same upstream version has a suffix: master-1133-52491bd-2.
+const sdUpstream = (v) => v.replace(/^(master-\d+-[0-9a-f]+)-\d+$/, '$1');
 // sd.cpp tags look like master-1133-52491bd, its file names like sd-master-52491bd-bin-...
-const sdName = (v) => v.replace(/^master-\d+-/, 'master-');
+const sdName = (v) => sdUpstream(v).replace(/^master-\d+-/, 'master-');
 
 const RULES = {
   llama: {
@@ -39,7 +42,7 @@ const RULES = {
     ],
   },
   sd: {
-    releases: { upstream: ['leejet/stable-diffusion.cpp', (v) => v], ours: [OURS, (v) => `sd-${v}`] },
+    releases: { upstream: ['leejet/stable-diffusion.cpp', sdUpstream], ours: [OURS, (v) => `sd-${v}`] },
     builds: [
       ['linux', 'x64', 'cpu', [['ours', (v) => `sd-${v}-linux-x64-cpu.tar.gz`]]],
       ['linux', 'x64', 'vulkan', [['ours', (v) => `sd-${v}-linux-x64-vulkan.tar.gz`]]],
@@ -49,6 +52,7 @@ const RULES = {
         ['upstream', (v) => `sd-${sdName(v)}-bin-win-cuda12-x64.zip`],
         ['upstream', () => 'cudart-sd-bin-win-cu12-x64.zip'],
       ]],
+      ['darwin', 'arm64', 'metal', [['ours', (v) => `sd-${v}-macos-arm64-metal.tar.gz`]]],
     ],
   },
   whisper: {
@@ -56,6 +60,7 @@ const RULES = {
     builds: [
       ['linux', 'x64', 'cpu', [['ours', (v) => `whisper-${v}-linux-x64-cpu.tar.gz`]]],
       ['win32', 'x64', 'cpu', [['ours', (v) => `whisper-${v}-win-x64-cpu.zip`]]],
+      ['darwin', 'arm64', 'metal', [['ours', (v) => `whisper-${v}-macos-arm64-metal.tar.gz`]]],
     ],
   },
   audio: {
@@ -65,6 +70,7 @@ const RULES = {
       ['linux', 'x64', 'vulkan', [['ours', (v) => `audio-${v}-linux-x64-vulkan.tar.gz`]]],
       ['win32', 'x64', 'cpu', [['ours', (v) => `audio-${v}-win-x64-cpu.zip`]]],
       ['win32', 'x64', 'vulkan', [['ours', (v) => `audio-${v}-win-x64-vulkan.zip`]]],
+      ['darwin', 'arm64', 'metal', [['ours', (v) => `audio-${v}-macos-arm64-metal.tar.gz`]]],
     ],
   },
   'ace-step': {
@@ -74,6 +80,7 @@ const RULES = {
       ['linux', 'x64', 'vulkan', [['ours', (v) => `ace-step-${v}-linux-x64-vulkan.tar.gz`]]],
       ['win32', 'x64', 'cpu', [['ours', (v) => `ace-step-${v}-win-x64-cpu.zip`]]],
       ['win32', 'x64', 'vulkan', [['ours', (v) => `ace-step-${v}-win-x64-vulkan.zip`]]],
+      ['darwin', 'arm64', 'metal', [['ours', (v) => `ace-step-${v}-macos-arm64-metal.tar.gz`]]],
     ],
   },
   yue2: {

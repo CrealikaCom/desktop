@@ -179,7 +179,7 @@
       "id": "sd",
       "name": "stable-diffusion.cpp",
       "description": "Image and video generation models (Stable Diffusion, SDXL, Flux and others) behind an HTTP API.",
-      "version": "master-1133-52491bd",
+      "version": "master-1133-52491bd-2",
       "server": "sd-server",
       "models": "sd",
       "health": "/",
@@ -200,9 +200,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/sd-master-1133-52491bd/sd-master-1133-52491bd-linux-x64-cpu.tar.gz",
-              "size": 26388559,
-              "sha256": "29f4f1a65da66e2e6376648ea242f04262efd7c37ae7c7790b29ae1deea8f0d4"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/sd-master-1133-52491bd-2/sd-master-1133-52491bd-2-linux-x64-cpu.tar.gz",
+              "size": 26387644,
+              "sha256": "ad4f1b9735939c2e392f319d9b5a1cbc2678bd9fae766e95f948f62f9214558e"
             }
           ]
         },
@@ -212,9 +212,9 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/sd-master-1133-52491bd/sd-master-1133-52491bd-linux-x64-vulkan.tar.gz",
-              "size": 39387748,
-              "sha256": "2fb28ae4fa75c1d7235d641823312337fbe73465effdffa59033fe344ce55102"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/sd-master-1133-52491bd-2/sd-master-1133-52491bd-2-linux-x64-vulkan.tar.gz",
+              "size": 39386531,
+              "sha256": "077db60a9d1e4f9588621c38e492d1c9d169c5dfe65202ce5eebc0144467f84e"
             }
           ]
         },
@@ -258,6 +258,18 @@
               "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d"
             }
           ]
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accel": "metal",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/sd-master-1133-52491bd-2/sd-master-1133-52491bd-2-macos-arm64-metal.tar.gz",
+              "size": 19288598,
+              "sha256": "6c80f848e4e1ed0deeb270ff517d57e42a4af1455e49bcbcae8423351b37cb80"
+            }
+          ]
         }
       ]
     },
@@ -265,7 +277,7 @@
       "id": "whisper",
       "name": "whisper.cpp",
       "description": "Speech recognition with Whisper models; one process per model file.",
-      "version": "b5907",
+      "version": "b5907-2",
       "server": "whisper-server",
       "models": "whisper",
       "health": "/health",
@@ -286,9 +298,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/whisper-b5907/whisper-b5907-linux-x64-cpu.tar.gz",
-              "size": 7442995,
-              "sha256": "c5b15c96ab43e9878093692e4241affc1b0e4276532a9124e87a8a152ab3b946"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/whisper-b5907-2/whisper-b5907-2-linux-x64-cpu.tar.gz",
+              "size": 7446913,
+              "sha256": "855c245e4607cbf5d8f57347d4ad6fcf5385905a0a3d6ceb869cbada3a8d53b5"
             }
           ]
         },
@@ -298,9 +310,21 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/whisper-b5907/whisper-b5907-win-x64-cpu.zip",
-              "size": 4495410,
-              "sha256": "629db0ed96c79492ebcdfff703f194f0b683fe8e2cfabb5febfbee971cfa0151"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/whisper-b5907-2/whisper-b5907-2-win-x64-cpu.zip",
+              "size": 4495490,
+              "sha256": "f686185e3545dacd1f55de9f4329d3ef3c6a995a5ef1b1dbd59b87994ee8e1fb"
+            }
+          ]
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accel": "metal",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/whisper-b5907-2/whisper-b5907-2-macos-arm64-metal.tar.gz",
+              "size": 2245523,
+              "sha256": "89bd91e6b3cc732b01cc7fc27004b624deaf15845357b33d06738a8d66adff83"
             }
           ]
         }
@@ -310,7 +334,7 @@
       "id": "audio",
       "name": "audio.cpp",
       "description": "Speech synthesis with Qwen3-TTS and Higgs Audio models; one process per model file.",
-      "version": "0.9.6",
+      "version": "0.9.6-2",
       "server": "audiocpp_server",
       "models": "audio",
       "health": "/health",
@@ -334,9 +358,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6/audio-0.9.6-linux-x64-cpu.tar.gz",
-              "size": 13214934,
-              "sha256": "9eddc2cfdf4a50f0df7cf9648338a1383798b613995b30b65d6b00285ce9deae"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6-2/audio-0.9.6-2-linux-x64-cpu.tar.gz",
+              "size": 13216025,
+              "sha256": "719cb73e9b7716f21c22fe13d104e15d667e83fffdb5ec57a87a343e94b4f88c"
             }
           ]
         },
@@ -346,9 +370,9 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6/audio-0.9.6-linux-x64-vulkan.tar.gz",
-              "size": 30776268,
-              "sha256": "d6de29a572fb681135ba52fcf1b60922e311ba2ddd188b4e7c152a3eac9f32dc"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6-2/audio-0.9.6-2-linux-x64-vulkan.tar.gz",
+              "size": 30776666,
+              "sha256": "4fc260fa3cb2fef72b0d7763595b9f24b1077b73abb48a262522e190449d7146"
             }
           ]
         },
@@ -358,9 +382,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6/audio-0.9.6-win-x64-cpu.zip",
-              "size": 9162040,
-              "sha256": "b0de3ab0ae31e698a751e58c3106c35f155e04551c484bfa986410e461f9d516"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6-2/audio-0.9.6-2-win-x64-cpu.zip",
+              "size": 9161874,
+              "sha256": "39bbc62876cc0be1457b2a6600740a739a495ad24a314909fe9bc36586fd18a8"
             }
           ]
         },
@@ -370,9 +394,21 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6/audio-0.9.6-win-x64-vulkan.zip",
-              "size": 25413504,
-              "sha256": "711a137404169c8a666c8c8713a13a19e3cd3892af9ebce2666fdd6839e7c47a"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6-2/audio-0.9.6-2-win-x64-vulkan.zip",
+              "size": 25413647,
+              "sha256": "21f4f6c764b08fc65faf59999bab11d1405efb5efabc2453847cbf4fa3abd52b"
+            }
+          ]
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accel": "metal",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/audio-0.9.6-2/audio-0.9.6-2-macos-arm64-metal.tar.gz",
+              "size": 6754058,
+              "sha256": "9f114fdfbad3ad022dd2e1e04a39ede3cd9ab254b8e78d45a3cf9da8f07b01b8"
             }
           ]
         }
@@ -382,7 +418,7 @@
       "id": "ace-step",
       "name": "acestep.cpp",
       "description": "Music generation with ACE-Step models; command-line tools.",
-      "version": "973517b-2",
+      "version": "973517b-3",
       "tools": [
         "ace-lm",
         "ace-synth",
@@ -396,9 +432,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-2/ace-step-973517b-2-linux-x64-cpu.tar.gz",
-              "size": 7464962,
-              "sha256": "4dfeb5bf48f2f6b549f4f3df974983b08e6aac5440467ee75c5720c4d715a66c"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-linux-x64-cpu.tar.gz",
+              "size": 7466035,
+              "sha256": "465e00c70ad017b12218e0d7defee6e74a482b1c3565087c2208eec9a99946d6"
             }
           ]
         },
@@ -408,9 +444,9 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-2/ace-step-973517b-2-linux-x64-vulkan.tar.gz",
-              "size": 20305079,
-              "sha256": "5b286f138e960c4271778baf3d4accac568cc2492c741757902854b8befbdd54"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-linux-x64-vulkan.tar.gz",
+              "size": 20304847,
+              "sha256": "aca5add384fc9e5bf7e0637fb9f8525d1ba79aadf9aa9363364d385ca7199fbb"
             }
           ]
         },
@@ -420,9 +456,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-2/ace-step-973517b-2-win-x64-cpu.zip",
-              "size": 4555390,
-              "sha256": "912b72547396325f4409884680e886e520c0e6cd0782ce246a577cd6f45e18ec"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-win-x64-cpu.zip",
+              "size": 4555441,
+              "sha256": "ec29389e9687f119426a43f1c36ca053fb433e6d2fe3abbb09a5eeefb901af97"
             }
           ]
         },
@@ -432,9 +468,21 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-2/ace-step-973517b-2-win-x64-vulkan.zip",
-              "size": 16805400,
-              "sha256": "24d8ae5d78e675e4a3b662718598b9e523de1bca7f879ce16228f95dd42fa529"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-win-x64-vulkan.zip",
+              "size": 16805457,
+              "sha256": "705effd08c57459653ac5ed521f100e14cefd96c3a9f58f22b82ff2671ae1624"
+            }
+          ]
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accel": "metal",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-macos-arm64-metal.tar.gz",
+              "size": 4127701,
+              "sha256": "c468a01e695ed115e9dee0c569a295571493e6afee4302606f18f5b14a0ec285"
             }
           ]
         }

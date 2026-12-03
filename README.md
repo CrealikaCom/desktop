@@ -17,7 +17,10 @@ Download the build for your system from
 | Windows 10/11 x64 | `Crealika-Desktop-Setup-<version>-x64.exe` | automatic |
 | Linux x64 | `Crealika-Desktop-x86_64.AppImage` | automatic |
 | Linux x64 (Debian, Ubuntu) | `Crealika-Desktop-<version>-linux-amd64.deb` | install the new package |
-| macOS, Apple Silicon or Intel | `Crealika-Desktop-<version>-mac-arm64.dmg` / `-x64.dmg` | download the new version |
+| macOS 13.3+ on Apple Silicon (beta) | `Crealika-Desktop-<version>-mac-arm64.dmg` | download the new version |
+
+The macOS version is a beta: its engines are tested only in automated builds, not yet on a
+real Mac. Please [report problems](https://github.com/CrealikaCom/desktop/issues).
 
 The builds are not signed yet, so the system warns before the first start:
 
@@ -113,15 +116,16 @@ Engines run models on your computer. The launcher installs them into `<home>/eng
 from pinned prebuilt archives listed in `engines.json`, checking the sha256 of every file, and
 offers the builds for your system: CPU, Vulkan (most GPUs), CUDA (NVIDIA, a large download) and
 Metal (Apple Silicon). The recommended build is Metal on a Mac, else Vulkan when the system has
-the Vulkan loader, else CPU. Installing a service also installs the engines its manifest lists.
+the Vulkan loader, else CPU. Installing a service also installs the engines its manifest lists; an
+engine with no build for the computer is skipped.
 
 | Engine | Server | Models | Builds |
 |---|---|---|---|
 | `llama` | llama.cpp `llama-server` in router mode, OpenAI-compatible API | `.gguf` files in `<home>/models/llm/`, loaded on request | Windows, Linux, macOS |
-| `sd` | stable-diffusion.cpp `sd-server`: OpenAI-compatible, WebUI-compatible and native APIs | `<home>/models/sd/` in its category folders (`checkpoints/`, `diffusion_models/`, `vae/`, ...), loaded on request | Windows x64, Linux x64 |
-| `whisper` | whisper.cpp `whisper-server`, `POST /inference` | one `ggml-*.bin` file from `<home>/models/whisper/` per process | Windows x64, Linux x64 (CPU) |
-| `audio` | audio.cpp `audiocpp_server`, `POST /v1/audio/speech` | one GGUF file from `<home>/models/audio/` per process; Qwen3-TTS and Higgs Audio v3 | Windows x64, Linux x64 (CPU, Vulkan) |
-| `ace-step` | none: acestep.cpp command-line tools `ace-lm`, `ace-synth` and `mp3-codec` | `<home>/models/ace-step/` | Windows x64, Linux x64 (CPU, Vulkan) |
+| `sd` | stable-diffusion.cpp `sd-server`: OpenAI-compatible, WebUI-compatible and native APIs | `<home>/models/sd/` in its category folders (`checkpoints/`, `diffusion_models/`, `vae/`, ...), loaded on request | Windows x64, Linux x64, macOS arm64 |
+| `whisper` | whisper.cpp `whisper-server`, `POST /inference` | one `ggml-*.bin` file from `<home>/models/whisper/` per process | Windows x64, Linux x64 (CPU), macOS arm64 |
+| `audio` | audio.cpp `audiocpp_server`, `POST /v1/audio/speech` | one GGUF file from `<home>/models/audio/` per process; Qwen3-TTS and Higgs Audio v3 | Windows x64, Linux x64 (CPU, Vulkan), macOS arm64 |
+| `ace-step` | none: acestep.cpp command-line tools `ace-lm`, `ace-synth` and `mp3-codec` | `<home>/models/ace-step/` | Windows x64, Linux x64 (CPU, Vulkan), macOS arm64 |
 | `yue2` | none: the yue2.cpp command-line tool `yue-synth` | `<home>/models/yue2/` | Windows x64, Linux x64 (CPU, Vulkan), macOS arm64 |
 
 Most builds are the engines' own releases. Where those do not fit, they come from
@@ -201,7 +205,7 @@ the focus.
 ## Building and releases
 
 `npm run dist` builds the installers for the current system into `dist/`: NSIS on Windows, an
-AppImage and a .deb on Linux, a .dmg for Apple Silicon and Intel on macOS. The GitHub Actions
+AppImage and a .deb on Linux, a .dmg for Apple Silicon on macOS. The GitHub Actions
 workflow `.github/workflows/release.yml` runs the tests and the builds on all three systems.
 Pushing a tag `v<version>` that matches `version` in `package.json` publishes a release with the
 installers and the files the update check reads (`latest*.yml`).

@@ -146,12 +146,14 @@ export function runLauncher() {
     });
   }
 
-  // A service brings the engines its manifest lists.
+  // A service brings the engines its manifest lists. An engine with no build for this computer is
+  // skipped: the service still works with the models that do not need it.
   async function installServiceEngines(manifest) {
     const { engines } = await loadEngineCatalogs(engineCatalogFiles(lay));
     const missing = manifest.engines.filter((id) => !engines.some((e) => e.id === id));
     if (missing.length) throw new Error(`${manifest.name} needs ${missing.join(', ')}, which the engine catalog does not have`);
     for (const id of manifest.engines) {
+      if (!buildsFor(engines.find((e) => e.id === id), currentPlatform()).length) continue;
       if (!(await engineOverview(lay, { external: false })).engines.find((e) => e.id === id)?.installed) await installEngineBuild(id, null);
     }
   }
