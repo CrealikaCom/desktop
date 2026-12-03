@@ -12,6 +12,17 @@
       }
     },
     {
+      "id": "music",
+      "name": "Music",
+      "description": "Generate music on your computer.",
+      "version": "0.1.0",
+      "source": {
+        "type": "archive",
+        "url": "https://github.com/CrealikaCom/desktop-music/releases/download/v0.1.0/music-0.1.0.tar.gz",
+        "sha256": "6aca775a77f9c6cc63aa46b2a157f9bdd31731933d8049cb38a4a76e7f42facd"
+      }
+    },
+    {
       "id": "voice",
       "name": "Voice",
       "description": "Read texts aloud and transcribe recordings on your computer.",
