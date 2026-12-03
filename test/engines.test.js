@@ -98,13 +98,14 @@ test('built-in engine catalog is valid and has a build for every desktop platfor
   for (const b of llama.builds) for (const f of b.files) assert.match(f.url, /^https:\/\/github\.com\/ggml-org\/llama\.cpp\/releases\/download\//);
   assert.equal(llama.perModel, false);
 
-  // stable-diffusion.cpp, whisper.cpp, audio.cpp and acestep.cpp: Windows x64 and Linux x64 for now.
+  // stable-diffusion.cpp, whisper.cpp, audio.cpp, acestep.cpp and yue2.cpp: at least Windows x64 and Linux x64.
   const sd = engines.find((e) => e.id === 'sd');
   const whisper = engines.find((e) => e.id === 'whisper');
   const audio = engines.find((e) => e.id === 'audio');
   const ace = engines.find((e) => e.id === 'ace-step');
-  assert.ok(sd && whisper && audio && ace);
-  for (const engine of [sd, whisper, audio, ace]) {
+  const yue = engines.find((e) => e.id === 'yue2');
+  assert.ok(sd && whisper && audio && ace && yue);
+  for (const engine of [sd, whisper, audio, ace, yue]) {
     for (const [os_, arch] of [['linux', 'x64'], ['win32', 'x64']]) {
       assert.ok(buildsFor(engine, { os: os_, arch }).some((b) => b.accel === 'cpu'), `${engine.id} ${os_} ${arch}`);
     }
@@ -113,8 +114,9 @@ test('built-in engine catalog is valid and has a build for every desktop platfor
   assert.equal(whisper.perModel, true);
   assert.equal(audio.perModel, true);
   assert.deepEqual(ace.tools, ['ace-lm', 'ace-synth', 'mp3-codec']);
+  assert.deepEqual(yue.tools, ['yue-synth']);
   const own = /^https:\/\/github\.com\/CrealikaCom\/engine-builds\/releases\/download\//;
-  for (const b of [...whisper.builds, ...audio.builds, ...ace.builds]) for (const f of b.files) assert.match(f.url, own);
+  for (const b of [...whisper.builds, ...audio.builds, ...ace.builds, ...yue.builds]) for (const f of b.files) assert.match(f.url, own);
   for (const b of sd.builds.filter((x) => x.os === 'linux')) for (const f of b.files) assert.match(f.url, own);
 });
 

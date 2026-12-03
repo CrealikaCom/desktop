@@ -439,6 +439,78 @@
           ]
         }
       ]
+    },
+    {
+      "id": "yue2",
+      "name": "yue2.cpp",
+      "description": "Song generation with YuE2 models; command-line tool.",
+      "version": "e646d52",
+      "tools": [
+        "yue-synth"
+      ],
+      "models": "yue2",
+      "builds": [
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/yue2-e646d52/yue2-e646d52-linux-x64-cpu.tar.gz",
+              "size": 7019109,
+              "sha256": "34610f45e9017370a8e9e87a106416881fac653c5021068cd47a1145dbb96197"
+            }
+          ]
+        },
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/yue2-e646d52/yue2-e646d52-linux-x64-vulkan.tar.gz",
+              "size": 19864875,
+              "sha256": "2ca29394c950a4ebe59fb5da57a9da4d89af038da870f8c600c8fcb1cb0310b3"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/yue2-e646d52/yue2-e646d52-win-x64-cpu.zip",
+              "size": 4260944,
+              "sha256": "c8d749896ab4ee7472713ed63df1609af52f61058af832d10ac19b86cc2a40b1"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/yue2-e646d52/yue2-e646d52-win-x64-vulkan.zip",
+              "size": 16510936,
+              "sha256": "4d09981ca55ef62331842256274bb0d0b8abffaed15c565d204135b4ca38edf8"
+            }
+          ]
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accel": "metal",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/yue2-e646d52/yue2-e646d52-macos-arm64-metal.tar.gz",
+              "size": 2038386,
+              "sha256": "357549c41947335a93442c1c7da3e1904ce0769dde56a38442cff093e0ab248c"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

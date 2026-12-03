@@ -5,9 +5,10 @@
 //   node scripts/engine-builds.js whisper b5907
 //   node scripts/engine-builds.js audio 0.9.6
 //   node scripts/engine-builds.js ace-step 973517b-2
+//   node scripts/engine-builds.js yue2 e646d52
 // Only the platforms and accelerators the launcher offers are listed. Builds come from the
 // engine's own releases where they fit, and from CrealikaCom/engine-builds where they do not
-// (stable-diffusion.cpp for Linux, whisper.cpp, audio.cpp and acestep.cpp everywhere).
+// (stable-diffusion.cpp for Linux, whisper.cpp, audio.cpp, acestep.cpp and yue2.cpp everywhere).
 const OURS = 'CrealikaCom/engine-builds';
 
 // sd.cpp tags look like master-1133-52491bd, its file names like sd-master-52491bd-bin-...
@@ -73,6 +74,16 @@ const RULES = {
       ['linux', 'x64', 'vulkan', [['ours', (v) => `ace-step-${v}-linux-x64-vulkan.tar.gz`]]],
       ['win32', 'x64', 'cpu', [['ours', (v) => `ace-step-${v}-win-x64-cpu.zip`]]],
       ['win32', 'x64', 'vulkan', [['ours', (v) => `ace-step-${v}-win-x64-vulkan.zip`]]],
+    ],
+  },
+  yue2: {
+    releases: { ours: [OURS, (v) => `yue2-${v}`] },
+    builds: [
+      ['linux', 'x64', 'cpu', [['ours', (v) => `yue2-${v}-linux-x64-cpu.tar.gz`]]],
+      ['linux', 'x64', 'vulkan', [['ours', (v) => `yue2-${v}-linux-x64-vulkan.tar.gz`]]],
+      ['win32', 'x64', 'cpu', [['ours', (v) => `yue2-${v}-win-x64-cpu.zip`]]],
+      ['win32', 'x64', 'vulkan', [['ours', (v) => `yue2-${v}-win-x64-vulkan.zip`]]],
+      ['darwin', 'arm64', 'metal', [['ours', (v) => `yue2-${v}-macos-arm64-metal.tar.gz`]]],
     ],
   },
 };

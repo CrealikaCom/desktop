@@ -3,7 +3,7 @@
 // by <home>/config/engines.json: an engine with the same id replaces the built-in one, and
 // "external" lists addresses of engines the user runs themselves (Ollama, LM Studio, ComfyUI).
 // Most engines are servers the launcher starts; an engine with "tools" is a set of command-line
-// programs (acestep.cpp) that it only installs, and services run them from engines/<id>/.
+// programs (acestep.cpp, yue2.cpp) that it only installs, and services run them from engines/<id>/.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ID_RE } from './manifest.js';
