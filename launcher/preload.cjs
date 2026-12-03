@@ -1,4 +1,4 @@
-// Bridge from the launcher window to the main process. Service windows get no preload.
+// Bridge from the launcher window to the main process.
 const { contextBridge, ipcRenderer } = require('electron');
 
 async function call(channel, ...args) {

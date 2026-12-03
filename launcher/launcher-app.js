@@ -356,7 +356,19 @@ export function runLauncher() {
         nodeIntegration: false,
       },
     });
-    mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    const openWebsite = (url) => {
+      if (url === 'https://crealika.com/') {
+        shell.openExternal(url).catch((err) => console.error('Could not open the Crealika website:', err));
+      }
+    };
+    mainWindow.webContents.on('will-navigate', (event) => {
+      event.preventDefault();
+      openWebsite(event.url);
+    });
+    mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+      openWebsite(url);
+      return { action: 'deny' };
+    });
     mainWindow.on('closed', () => {
       mainWindow = null;
     });

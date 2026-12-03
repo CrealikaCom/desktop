@@ -38,6 +38,7 @@ const headerOptions = {
   locale: 'en',
   locales: ['en'],
   title: 'Desktop',
+  homeUrl: 'https://crealika.com/',
   signIn: () => act(() => api.signIn()),
   onLogout: () => act(() => api.signOut()),
   preferences: {

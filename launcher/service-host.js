@@ -117,7 +117,16 @@ export function runServiceHost(id) {
       title: manifest.name,
       autoHideMenuBar: true,
       show: false,
-      webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+      webPreferences: {
+        preload: fileURLToPath(new URL('./service-preload.cjs', import.meta.url)),
+        sandbox: true,
+        contextIsolation: true,
+        nodeIntegration: false,
+      },
+    });
+    win.webContents.ipc.on('open-launcher', (event) => {
+      if (event.senderFrame !== win.webContents.mainFrame) return;
+      startApp(lay).on('error', (err) => console.error('Could not open Crealika Desktop:', err));
     });
     win.once('ready-to-show', () => win.show());
     win.webContents.setWindowOpenHandler(({ url }) => {
