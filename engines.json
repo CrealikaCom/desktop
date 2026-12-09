@@ -559,6 +559,78 @@
           ]
         }
       ]
+    },
+    {
+      "id": "magenta",
+      "name": "audio.cpp (Magenta RealTime 3)",
+      "description": "Instrumental music and new parts for tracks with Magenta RealTime 3; command-line tool.",
+      "version": "a948495",
+      "tools": [
+        "audiocpp_cli"
+      ],
+      "models": "magenta",
+      "builds": [
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/magenta-a948495/magenta-a948495-linux-x64-cpu.tar.gz",
+              "size": 9124216,
+              "sha256": "3eb162676922674bfd8495ce7462f0d98a0e110ca14eb9e99f0107f0aace55ab"
+            }
+          ]
+        },
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/magenta-a948495/magenta-a948495-linux-x64-vulkan.tar.gz",
+              "size": 26679737,
+              "sha256": "007d004de68b3c6b3e0ac48d288fb459558decb2a7b071a4af97d2601bd45c99"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/magenta-a948495/magenta-a948495-win-x64-cpu.zip",
+              "size": 5258104,
+              "sha256": "bacd7807f40b621a6b2ff7eb28e7af038fcce9823c544ba1e666f79a73d140d0"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/magenta-a948495/magenta-a948495-win-x64-vulkan.zip",
+              "size": 21509173,
+              "sha256": "268a365cef5a9314a89ac5357fd8dc710ca293a03e9cb85f2839f30d8e884d32"
+            }
+          ]
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accel": "metal",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/magenta-a948495/magenta-a948495-macos-arm64-metal.tar.gz",
+              "size": 2692480,
+              "sha256": "a7284a614cd359e5cd51c621ffe000ad6bb5857436429dad77cbc077b9a8a1a2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
