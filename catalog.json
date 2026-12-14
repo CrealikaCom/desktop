@@ -26,11 +26,11 @@
       "id": "voice",
       "name": "Voice",
       "description": "Read texts aloud and transcribe recordings on your computer.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "source": {
         "type": "archive",
-        "url": "https://github.com/CrealikaCom/desktop-voice/releases/download/v0.1.2/voice-0.1.2.tar.gz",
-        "sha256": "f06f99066b3f0acf4b7e428fa10eaedafe225ad80d5c4b5eaf96813730afa9ce"
+        "url": "https://github.com/CrealikaCom/desktop-voice/releases/download/v0.2.0/voice-0.2.0.tar.gz",
+        "sha256": "755694a7fa8b66a0f78237c2fe8b49c7f2df3f5cab326f7b10b4cb498066d680"
       }
     }
   ]
