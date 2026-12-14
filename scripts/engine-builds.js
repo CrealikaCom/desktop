@@ -6,10 +6,11 @@
 //   node scripts/engine-builds.js audio 0.9.6-2
 //   node scripts/engine-builds.js ace-step 973517b-3
 //   node scripts/engine-builds.js yue2 e646d52
+//   node scripts/engine-builds.js magenta a948495
 // Only the platforms and accelerators the launcher offers are listed. Builds come from the
 // engine's own releases where they fit, and from CrealikaCom/engine-builds where they do not
-// (stable-diffusion.cpp for Linux and macOS; whisper.cpp, audio.cpp, acestep.cpp and yue2.cpp
-// everywhere).
+// (stable-diffusion.cpp for Linux and macOS; whisper.cpp, audio.cpp, acestep.cpp, yue2.cpp and
+// the Magenta RealTime 3 build of audio.cpp everywhere).
 const OURS = 'CrealikaCom/engine-builds';
 
 // Our rebuild of the same upstream version has a suffix: master-1133-52491bd-2.
@@ -91,6 +92,16 @@ const RULES = {
       ['win32', 'x64', 'cpu', [['ours', (v) => `yue2-${v}-win-x64-cpu.zip`]]],
       ['win32', 'x64', 'vulkan', [['ours', (v) => `yue2-${v}-win-x64-vulkan.zip`]]],
       ['darwin', 'arm64', 'metal', [['ours', (v) => `yue2-${v}-macos-arm64-metal.tar.gz`]]],
+    ],
+  },
+  magenta: {
+    releases: { ours: [OURS, (v) => `magenta-${v}`] },
+    builds: [
+      ['linux', 'x64', 'cpu', [['ours', (v) => `magenta-${v}-linux-x64-cpu.tar.gz`]]],
+      ['linux', 'x64', 'vulkan', [['ours', (v) => `magenta-${v}-linux-x64-vulkan.tar.gz`]]],
+      ['win32', 'x64', 'cpu', [['ours', (v) => `magenta-${v}-win-x64-cpu.zip`]]],
+      ['win32', 'x64', 'vulkan', [['ours', (v) => `magenta-${v}-win-x64-vulkan.zip`]]],
+      ['darwin', 'arm64', 'metal', [['ours', (v) => `magenta-${v}-macos-arm64-metal.tar.gz`]]],
     ],
   },
 };

@@ -6,6 +6,7 @@ service keeps running. All services share one home directory, `~/Crealika`, for 
 models and results. You can work without signing in, using local models.
 
 Status: early prototype. Shared engines: llama.cpp, stable-diffusion.cpp, whisper.cpp, audio.cpp, acestep.cpp and yue2.cpp.
+Music also uses a separate build of audio.cpp for Magenta RealTime 3.
 
 ## Installing
 
@@ -127,11 +128,12 @@ engine with no build for the computer is skipped.
 | `audio` | audio.cpp `audiocpp_server`, `POST /v1/audio/speech` | one GGUF file from `<home>/models/audio/` per process; Qwen3-TTS and Higgs Audio v3 | Windows x64, Linux x64 (CPU, Vulkan), macOS arm64 |
 | `ace-step` | none: acestep.cpp command-line tools `ace-lm`, `ace-synth` and `mp3-codec` | `<home>/models/ace-step/` | Windows x64, Linux x64 (CPU, Vulkan), macOS arm64 |
 | `yue2` | none: the yue2.cpp command-line tool `yue-synth` | `<home>/models/yue2/` | Windows x64, Linux x64 (CPU, Vulkan), macOS arm64 |
+| `magenta` | none: the audio.cpp command-line tool `audiocpp_cli`, built with only the Magenta RealTime 3 model family | `<home>/models/magenta/` | Windows x64, Linux x64 (CPU, Vulkan), macOS arm64 |
 
 Most builds are the engines' own releases. Where those do not fit, they come from
 [CrealikaCom/engine-builds](https://github.com/CrealikaCom/engine-builds): stable-diffusion.cpp for
 Linux (built for older glibc), whisper.cpp and audio.cpp (with an API key added to their servers) and
-acestep.cpp and yue2.cpp (they have no releases of their own).
+acestep.cpp, yue2.cpp and the `magenta` build of audio.cpp (they have no releases of their own).
 
 An engine with `tools` instead of `server` is a set of command-line programs. The launcher installs
 it, and services run the programs from `<home>/engines/<id>/`; `acquire` answers 409 `no_server`.
@@ -166,7 +168,7 @@ addresses, and your own engine builds, go into `<home>/config/engines.json`:
 }
 ```
 
-`node scripts/engine-builds.js <llama|sd|whisper|audio|ace-step|yue2> <version>` prints the builds of an engine
+`node scripts/engine-builds.js <llama|sd|whisper|audio|ace-step|yue2|magenta> <version>` prints the builds of an engine
 version with their sizes and sha256 digests for `engines.json`.
 
 ## Home directory
