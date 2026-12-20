@@ -4,11 +4,11 @@
       "id": "images",
       "name": "Images",
       "description": "Generate images on your computer.",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "source": {
         "type": "archive",
-        "url": "https://github.com/CrealikaCom/desktop-images/releases/download/v0.1.6/images-0.1.6.tar.gz",
-        "sha256": "0d99415a8b966f2b1ed350804f6c43cacce32abc0b2274517d2d03218c0c594b"
+        "url": "https://github.com/CrealikaCom/desktop-images/releases/download/v0.1.7/images-0.1.7.tar.gz",
+        "sha256": "bb704d949e701eec36c03b96ee43e9e3d070bcdde01607e3a5072d18a9f1b1fd"
       }
     },
     {
