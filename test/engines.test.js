@@ -98,15 +98,16 @@ test('built-in engine catalog is valid and has a build for every desktop platfor
   for (const b of llama.builds) for (const f of b.files) assert.match(f.url, /^https:\/\/github\.com\/ggml-org\/llama\.cpp\/releases\/download\//);
   assert.equal(llama.perModel, false);
 
-  // stable-diffusion.cpp, whisper.cpp, audio.cpp, acestep.cpp, yue2.cpp and audio.cpp for Magenta: Windows x64, Linux x64 and Apple Silicon.
+  // stable-diffusion.cpp, whisper.cpp, audio.cpp, acestep.cpp, yue2.cpp and audio.cpp for Magenta and ACE Music: Windows x64, Linux x64 and Apple Silicon.
   const sd = engines.find((e) => e.id === 'sd');
   const whisper = engines.find((e) => e.id === 'whisper');
   const audio = engines.find((e) => e.id === 'audio');
   const ace = engines.find((e) => e.id === 'ace-step');
   const yue = engines.find((e) => e.id === 'yue2');
   const magenta = engines.find((e) => e.id === 'magenta');
-  assert.ok(sd && whisper && audio && ace && yue && magenta);
-  for (const engine of [sd, whisper, audio, ace, yue, magenta]) {
+  const flash = engines.find((e) => e.id === 'ace-music');
+  assert.ok(sd && whisper && audio && ace && yue && magenta && flash);
+  for (const engine of [sd, whisper, audio, ace, yue, magenta, flash]) {
     for (const [os_, arch] of [['linux', 'x64'], ['win32', 'x64']]) {
       assert.ok(buildsFor(engine, { os: os_, arch }).some((b) => b.accel === 'cpu'), `${engine.id} ${os_} ${arch}`);
     }
@@ -118,8 +119,9 @@ test('built-in engine catalog is valid and has a build for every desktop platfor
   assert.deepEqual(ace.tools, ['ace-lm', 'ace-synth', 'mp3-codec']);
   assert.deepEqual(yue.tools, ['yue-synth']);
   assert.deepEqual(magenta.tools, ['audiocpp_cli']);
+  assert.deepEqual(flash.tools, ['audiocpp_cli']);
   const own = /^https:\/\/github\.com\/CrealikaCom\/engine-builds\/releases\/download\//;
-  for (const b of [...whisper.builds, ...audio.builds, ...ace.builds, ...yue.builds, ...magenta.builds]) for (const f of b.files) assert.match(f.url, own);
+  for (const b of [...whisper.builds, ...audio.builds, ...ace.builds, ...yue.builds, ...magenta.builds, ...flash.builds]) for (const f of b.files) assert.match(f.url, own);
   for (const b of sd.builds.filter((x) => x.os !== 'win32')) for (const f of b.files) assert.match(f.url, own);
 });
 

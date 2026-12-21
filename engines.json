@@ -418,7 +418,7 @@
       "id": "ace-step",
       "name": "acestep.cpp",
       "description": "Music generation with ACE-Step models; command-line tools.",
-      "version": "973517b-3",
+      "version": "973517b-4",
       "tools": [
         "ace-lm",
         "ace-synth",
@@ -432,9 +432,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-linux-x64-cpu.tar.gz",
-              "size": 7466035,
-              "sha256": "465e00c70ad017b12218e0d7defee6e74a482b1c3565087c2208eec9a99946d6"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-4/ace-step-973517b-4-linux-x64-cpu.tar.gz",
+              "size": 7465905,
+              "sha256": "e14e6bd7f195c475c77ba921affa2c91ee9f32c2d0ceb134262bb4dd8d614863"
             }
           ]
         },
@@ -444,9 +444,9 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-linux-x64-vulkan.tar.gz",
-              "size": 20304847,
-              "sha256": "aca5add384fc9e5bf7e0637fb9f8525d1ba79aadf9aa9363364d385ca7199fbb"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-4/ace-step-973517b-4-linux-x64-vulkan.tar.gz",
+              "size": 20307599,
+              "sha256": "0a1fc41d1be96f562a9124cee96e7372de40654e75eaf715858e136de38f6959"
             }
           ]
         },
@@ -456,9 +456,9 @@
           "accel": "cpu",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-win-x64-cpu.zip",
-              "size": 4555441,
-              "sha256": "ec29389e9687f119426a43f1c36ca053fb433e6d2fe3abbb09a5eeefb901af97"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-4/ace-step-973517b-4-win-x64-cpu.zip",
+              "size": 4556262,
+              "sha256": "5a63cc0ec7ffe395f6f91829a2e515784770085a2ec2674931c5d02454bfd9cb"
             }
           ]
         },
@@ -468,9 +468,9 @@
           "accel": "vulkan",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-win-x64-vulkan.zip",
-              "size": 16805457,
-              "sha256": "705effd08c57459653ac5ed521f100e14cefd96c3a9f58f22b82ff2671ae1624"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-4/ace-step-973517b-4-win-x64-vulkan.zip",
+              "size": 16806278,
+              "sha256": "09e89124ccb13835d02f4b711e3e2363c3c26ac0d755246b9bcd8194408bfa57"
             }
           ]
         },
@@ -480,9 +480,9 @@
           "accel": "metal",
           "files": [
             {
-              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-3/ace-step-973517b-3-macos-arm64-metal.tar.gz",
-              "size": 4127701,
-              "sha256": "c468a01e695ed115e9dee0c569a295571493e6afee4302606f18f5b14a0ec285"
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-step-973517b-4/ace-step-973517b-4-macos-arm64-metal.tar.gz",
+              "size": 4128534,
+              "sha256": "d1b60f595c30a76291b86c5ffd7c94d7c838ee32b0bb8a805440d8f82d4e75e6"
             }
           ]
         }
@@ -627,6 +627,78 @@
               "url": "https://github.com/CrealikaCom/engine-builds/releases/download/magenta-a948495/magenta-a948495-macos-arm64-metal.tar.gz",
               "size": 2692480,
               "sha256": "a7284a614cd359e5cd51c621ffe000ad6bb5857436429dad77cbc077b9a8a1a2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ace-music",
+      "name": "audio.cpp (ACE Music V1 Flash)",
+      "description": "Songs and instrumental music with ACE Music V1 Flash; command-line tool.",
+      "version": "d6b1e19",
+      "tools": [
+        "audiocpp_cli"
+      ],
+      "models": "ace-music",
+      "builds": [
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-music-d6b1e19/ace-music-d6b1e19-linux-x64-cpu.tar.gz",
+              "size": 10066938,
+              "sha256": "72a9ddb4418cbdc5ed52c5764e78eddf20164feadf8a156bac7f90fd31e21fbc"
+            }
+          ]
+        },
+        {
+          "os": "linux",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-music-d6b1e19/ace-music-d6b1e19-linux-x64-vulkan.tar.gz",
+              "size": 27620490,
+              "sha256": "0a4f18605c7a73d1c8160b30bd1d08df4a0785245b58ce5d811f3f6a0d13cac0"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "cpu",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-music-d6b1e19/ace-music-d6b1e19-win-x64-cpu.zip",
+              "size": 5469849,
+              "sha256": "d6f559cfe4f909943a075f31d62c635ed6b6c05ebe55409c95a349c5dec84d2b"
+            }
+          ]
+        },
+        {
+          "os": "win32",
+          "arch": "x64",
+          "accel": "vulkan",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-music-d6b1e19/ace-music-d6b1e19-win-x64-vulkan.zip",
+              "size": 21718620,
+              "sha256": "f99f3dfcdd89c495156e64f1493b67fb7ae28ffc92a475fb58dba6a530c34495"
+            }
+          ]
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "accel": "metal",
+          "files": [
+            {
+              "url": "https://github.com/CrealikaCom/engine-builds/releases/download/ace-music-d6b1e19/ace-music-d6b1e19-macos-arm64-metal.tar.gz",
+              "size": 2732259,
+              "sha256": "362dda17ce695362793274eea0b1298063917e11b62bd9a4986711f4c088658b"
             }
           ]
         }
